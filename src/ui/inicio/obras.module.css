@@ -1,0 +1,123 @@
+.obras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* dos caras: la foto completa, y la foto recortada con el detalle debajo */
+.tarjeta {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px -22px rgb(11 24 38 / 0.5);
+}
+
+.marco {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 round 24px);
+  transition: clip-path 0.5s var(--salida);
+}
+
+.marco img {
+  transition: transform 0.5s var(--salida);
+}
+
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgb(11 24 38 / 0.88));
+  transition: opacity 0.3s;
+}
+
+.nombre {
+  position: absolute;
+  top: 250px;
+  right: 1.5rem;
+  left: 1.5rem;
+  color: #fff;
+  transform: translateY(130px);
+  transition:
+    transform 0.5s var(--salida),
+    color 0.25s;
+}
+
+.nombre h3 {
+  font-size: 1.7rem;
+}
+
+.detalle {
+  position: absolute;
+  top: 330px;
+  right: 1.5rem;
+  bottom: 1.4rem;
+  left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.tarjeta:is([data-abierta], :focus-within) {
+  .marco {
+    clip-path: inset(12px 12px 230px round 16px);
+  }
+
+  .marco img {
+    transform: translateY(-109px);
+  }
+
+  .marco::after {
+    opacity: 0;
+  }
+
+  .nombre {
+    color: var(--medianoche);
+    transform: none;
+  }
+
+  .detalle {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.3s 0.18s;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta:hover {
+    .marco {
+      clip-path: inset(12px 12px 230px round 16px);
+    }
+
+    .marco img {
+      transform: translateY(-109px);
+    }
+
+    .marco::after {
+      opacity: 0;
+    }
+
+    .nombre {
+      color: var(--medianoche);
+      transform: none;
+    }
+
+    .detalle {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.3s 0.18s;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .obras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
