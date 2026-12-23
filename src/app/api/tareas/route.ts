@@ -1,5 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { registraError } from "@/lib/resultado";
 import { borraVencidos } from "@/modules/contactos/consultas";
+import { limpiaFotos } from "@/modules/contenido/fotos";
 
 const huella = (texto: string) => createHash("sha256").update(texto).digest();
 
@@ -11,10 +13,9 @@ export async function POST(peticion: Request) {
     return new Response("No autorizado", { status: 401 });
   }
   try {
-    return Response.json({ contactosBorrados: await borraVencidos() });
+    return Response.json({ contactosBorrados: await borraVencidos(), fotosBorradas: await limpiaFotos() });
   } catch (error) {
-    const { cause } = error as { cause?: { code?: string } };
-    console.error(`[tareas] borrar vencidos falló: ${cause?.code ?? "desconocido"}`);
+    registraError("tareas", error);
     return Response.json({ error: "No se completó" }, { status: 500 });
   }
 }
