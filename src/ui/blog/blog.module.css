@@ -1,0 +1,215 @@
+.revista {
+  font-family: var(--fuente-titulares), Georgia, serif;
+}
+
+.cabecera {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--medianoche);
+}
+
+.cabecera h1 {
+  margin-top: 1.5rem;
+  font-size: clamp(3.2rem, 11vw, 9.5rem);
+  font-stretch: normal;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.cabecera p {
+  margin-top: 0.8rem;
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 0 2.75rem;
+}
+
+.principal {
+  grid-row: span 3;
+  padding-right: 2.75rem;
+  border-right: 1px solid var(--pizarra);
+}
+
+.nota:not(.principal) {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--pizarra);
+}
+
+.nota:last-child:not(.principal) {
+  margin: 0;
+  border: 0;
+}
+
+.nota > div:first-child {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 1.25rem;
+}
+
+.nota h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.75rem;
+  font-stretch: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.principal h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.nota h2 a {
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s;
+}
+
+.nota p {
+  font-size: 1.15rem;
+}
+
+.principal p::first-letter {
+  float: left;
+  padding: 0.1em 0.12em 0 0;
+  font-size: 3.9rem;
+  line-height: 0.85;
+}
+
+.nota time,
+.articulo time {
+  display: block;
+  margin-top: 0.8rem;
+  color: var(--pizarra);
+  font-style: italic;
+}
+
+/* los artículos anteriores siguen abajo, en tres columnas */
+.anteriores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2.75rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 3px solid var(--medianoche);
+}
+
+.articulo {
+  max-width: 1000px;
+  margin-inline: auto;
+  font-family: var(--fuente-titulares), Georgia, serif;
+}
+
+.articulo header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--medianoche);
+}
+
+.articulo h1 {
+  font-size: clamp(2.4rem, 6vw, 4.75rem);
+  font-stretch: normal;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.articulo header p {
+  margin-top: 1.25rem;
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2.5rem;
+}
+
+.cuerpo {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cuerpo > * + * {
+  margin-top: 1.25rem;
+}
+
+.cuerpo h2 {
+  margin-top: 3rem;
+  font-size: 2rem;
+  font-stretch: normal;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+.cuerpo h3 {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.cuerpo h3 + p {
+  margin-top: 0.4rem;
+}
+
+.cuerpo ul,
+.cuerpo ol {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+
+.cuerpo ol {
+  list-style: decimal;
+}
+
+.cuerpo li + li {
+  margin-top: 0.6rem;
+}
+
+.cuerpo blockquote {
+  margin: 2.5rem 0;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--pizarra);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.volver {
+  max-width: 1000px;
+  margin: 0 auto 2rem;
+  font-weight: 650;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nota h2 a:hover {
+    text-decoration-color: currentcolor;
+  }
+}
+
+@media (max-width: 860px) {
+  .portada,
+  .anteriores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .principal {
+    margin-bottom: 2rem;
+    padding: 0 0 2rem;
+    border: 0;
+    border-bottom: 1px solid var(--pizarra);
+  }
+}
