@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/lib/db";
+import { diaMexico } from "@/lib/fechas";
 import { clasificaOrigen, type Visita } from "./origen";
 import { clicsWhatsapp, contactos } from "./tablas";
 
@@ -21,11 +22,9 @@ export async function guardaContacto(datos: Nuevo, visita: Visita | null) {
     });
 }
 
-const DIA = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" });
-
 export async function cuentaClicWhatsapp(pagina: string, visita: Visita | null) {
   await db()
     .insert(clicsWhatsapp)
-    .values({ dia: DIA.format(new Date()), pagina, origen: clasificaOrigen(visita), total: 1 })
+    .values({ dia: diaMexico(new Date()), pagina, origen: clasificaOrigen(visita), total: 1 })
     .onDuplicateKeyUpdate({ set: { total: sql`${clicsWhatsapp.total} + 1` } });
 }
