@@ -1,7 +1,21 @@
 export const CANALES = ["whatsapp", "formulario", "correo"] as const;
 export const ORIGENES = ["google", "chatgpt_ads", "directo", "otro", "sin_dato"] as const;
 
+export type Canal = (typeof CANALES)[number];
 export type Origen = (typeof ORIGENES)[number];
+
+export const NOMBRE_CANAL: Record<Canal, string> = {
+  whatsapp: "WhatsApp",
+  formulario: "Formulario",
+  correo: "Correo",
+};
+export const NOMBRE_ORIGEN: Record<Origen, string> = {
+  google: "Google",
+  chatgpt_ads: "ChatGPT Ads",
+  directo: "Directo",
+  otro: "Otro sitio",
+  sin_dato: "Sin dato",
+};
 
 /** Lo que el navegador sabe de la visita. `procedencia` es el dominio anterior; vacío si no hubo. */
 export type Visita = {
