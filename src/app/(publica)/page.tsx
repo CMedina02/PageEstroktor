@@ -1,10 +1,18 @@
+import { leerInicio } from "@/modules/contenido/inicio";
+import { Historia } from "@/ui/inicio/historia";
+import { Obras } from "@/ui/inicio/obras";
+import { Servicios } from "@/ui/inicio/servicios";
 import estilos from "./page.module.css";
 
-export default function Principal() {
+export default async function Principal() {
+  const { portada, proceso, servicios, obras } = await leerInicio();
   return (
-    <section id="inicio" className={estilos.portada}>
-      <h1>Título de ejemplo para la portada</h1>
-      <p>Texto de ejemplo. El contenido real se carga fuera del repositorio.</p>
-    </section>
+    <>
+      <Historia portada={portada} proceso={proceso} />
+      <div className={estilos.malla}>
+        <Servicios servicios={servicios} />
+        <Obras obras={obras} />
+      </div>
+    </>
   );
 }

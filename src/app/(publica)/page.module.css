@@ -1,16 +1,16 @@
-.portada {
-  display: grid;
-  align-content: center;
-  gap: 1.1rem;
-  min-height: 80svh;
-  padding: 110px var(--margen) 4rem;
-  text-align: center;
+/* degradado de malla con la paleta */
+.malla {
+  background:
+    linear-gradient(var(--fondo), transparent 9rem calc(100% - 9rem), var(--fondo)),
+    radial-gradient(48rem 34rem at 4% 10%, rgb(136 167 193 / 0.75), transparent 68%),
+    radial-gradient(52rem 40rem at 98% 34%, rgb(90 120 150 / 0.55), transparent 66%),
+    radial-gradient(44rem 36rem at 32% 62%, rgb(255 255 255 / 0.7), transparent 65%),
+    radial-gradient(50rem 38rem at 90% 94%, rgb(136 167 193 / 0.6), transparent 66%),
+    radial-gradient(40rem 30rem at 2% 96%, rgb(173 194 213 / 0.95), transparent 70%), var(--fondo);
 }
 
-.portada h1 {
-  font:
-    400 clamp(2.7rem, 7.2vw, 6.2rem) / 0.98 var(--fuente-titulares),
-    Georgia,
-    serif;
-  letter-spacing: -0.025em;
+.malla > section {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: clamp(4rem, 8vw, 7rem) var(--margen);
 }
