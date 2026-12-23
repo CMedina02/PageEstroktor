@@ -1,1 +1,18 @@
 # PageEstroktor
+
+Sitio web y panel de Estroktor, con Next.js, TypeScript y MariaDB.
+
+## Arranque local
+
+Requiere Node.js 22 o superior y Docker.
+
+```bash
+cp .env.example .env   # y escribe una contraseña en DB_PASSWORD
+npm ci
+npm run db:up
+npm run dev            # http://127.0.0.1:3000
+```
+
+Antes de cada commit: `npm run check`.
+
+Este repositorio solo contiene código y datos de ejemplo. No subir contraseñas, datos de personas ni contenido real.
