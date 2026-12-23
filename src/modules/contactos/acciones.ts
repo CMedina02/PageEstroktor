@@ -4,6 +4,7 @@ import type { z } from "zod";
 import { ipVisitante } from "@/lib/ip";
 import { permite } from "@/lib/limite";
 import { registraError, type Resultado } from "@/lib/resultado";
+import { leeAjuste } from "@/modules/ajustes/servicio";
 import { esquemaCotizacion, esquemaPagina, esquemaVisita, esquemaWhatsapp } from "./esquema";
 import { cuentaClicWhatsapp, guardaContacto } from "./servicio";
 
@@ -61,12 +62,18 @@ export async function pedirCotizacion(_: Resultado | null, formulario: FormData)
     formulario,
     esquemaCotizacion,
     { ok: true, mensaje: "Recibimos tu solicitud. Te contactaremos por teléfono." },
-    (datos, visita) => guardaContacto({ canal: "formulario", ...datos }, visita),
+    async (datos, visita) => {
+      await guardaContacto({ canal: "formulario", ...datos }, visita);
+    },
   );
 }
 
 export async function continuarWhatsapp(_: Resultado | null, formulario: FormData): Promise<Resultado> {
-  const numero = process.env.WHATSAPP_NUMERO?.replace(/\D/g, "");
+  /* si el ajuste no se puede leer, los datos se guardan igual */
+  const numero = await leeAjuste("whatsapp").then(
+    (a) => a.numero,
+    () => "",
+  );
   const resultado = await recibe(
     formulario,
     esquemaWhatsapp,
@@ -74,7 +81,9 @@ export async function continuarWhatsapp(_: Resultado | null, formulario: FormDat
       ok: true,
       mensaje: numero ? "Abriendo WhatsApp…" : "Guardamos tus datos. Te escribiremos por WhatsApp.",
     },
-    (datos, visita) => guardaContacto({ canal: "whatsapp", ...datos }, visita),
+    async (datos, visita) => {
+      await guardaContacto({ canal: "whatsapp", ...datos }, visita);
+    },
   );
   if (!resultado.ok || !numero) return resultado;
   const texto = encodeURIComponent("Hola, quiero información para un proyecto.");

@@ -1,6 +1,9 @@
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { createPool } from "mysql2/promise";
 
+/** La base o una transacción abierta. */
+export type Conexion = MySql2Database | Parameters<Parameters<MySql2Database["transaction"]>[0]>[0];
+
 /* En desarrollo los módulos se recargan: la conexión se conserva para no abrir una por recarga. */
 const global = globalThis as { conexion?: MySql2Database };
 
