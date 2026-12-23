@@ -1,10 +1,23 @@
 import type { NextConfig } from "next";
+import { redirecciones } from "./src/lib/redirecciones";
 
 const config: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["imapflow"],
   async redirects() {
-    return [{ source: "/blog", destination: "/blog-estructuras-metalicas", permanent: true }];
+    return [
+      {
+        source: "/:ruta*",
+        has: [{ type: "host", value: "www.estroktor.com" }],
+        destination: "https://estroktor.com/:ruta*",
+        permanent: true,
+      },
+      ...redirecciones,
+    ];
+  },
+  async rewrites() {
+    /* las firmas de correo de la empresa cargan sus imágenes desde aquí */
+    return [{ source: "/firmac/:archivo", destination: "/medios/firmac/:archivo" }];
   },
   async headers() {
     return [
@@ -14,6 +27,7 @@ const config: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
       {
