@@ -1,0 +1,104 @@
+.totales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 2.5rem;
+}
+
+.totales > div {
+  flex: 1 1 7rem;
+}
+
+.totales dt {
+  color: var(--polvo);
+  font-size: 0.9rem;
+}
+
+.totales dd {
+  margin: 0;
+  font:
+    400 clamp(1.5rem, 2.6vw, 2.1rem) / 1.3 var(--fuente-titulares),
+    Georgia,
+    serif;
+  white-space: nowrap;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid var(--polvo);
+  text-align: right;
+}
+
+.tabla tbody tr:last-child > * {
+  border: 0;
+}
+
+.tabla th:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tabla thead th {
+  color: var(--pizarra);
+  font-size: 0.8rem;
+}
+
+.bloque {
+  margin-bottom: 2rem;
+}
+
+.nota {
+  margin-top: 1.5rem;
+  color: var(--pizarra);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1023px) {
+  .tabla,
+  .tabla tbody,
+  .tabla tr,
+  .tabla tbody th {
+    display: block;
+  }
+
+  .tabla thead {
+    display: none;
+  }
+
+  .tabla tbody tr {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--polvo);
+  }
+
+  .tabla tbody tr:last-child {
+    border: 0;
+  }
+
+  .tabla tbody th {
+    border: 0;
+    font-size: 1rem;
+  }
+
+  .tabla td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0.5rem;
+    border: 0;
+    font-weight: 650;
+  }
+
+  .tabla td::before {
+    color: var(--pizarra);
+    content: attr(data-nombre);
+    font-weight: 400;
+  }
+}

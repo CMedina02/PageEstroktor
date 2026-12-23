@@ -64,6 +64,9 @@ export default async function Resumen() {
           <h2>ChatGPT Ads</h2>
           <p className={estilos.numero}>{anuncios}</p>
           <p>{plural(anuncios, "contacto llegó", "contactos llegaron")} desde un anuncio</p>
+          <p>
+            <Link href="/panel/anuncios">Ver resultados</Link>
+          </p>
         </article>
       </div>
       <h2 className={estilos.subtitulo}>Últimos contactos</h2>

@@ -10,6 +10,7 @@ const ENLACES: Enlace[] = [
   ["/panel", "Resumen"],
   ["/panel/correo", "Correo"],
   ["/panel/contactos", "Contactos"],
+  ["/panel/anuncios", "ChatGPT Ads"],
   ["/panel/contenido", "Contenido"],
   ["/panel/ajustes", "Ajustes"],
 ];
