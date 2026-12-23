@@ -1,0 +1,29 @@
+.icono {
+  display: block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.placa {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--placa-fondo, var(--tinta));
+  color: var(--placa-color, #fff);
+  font-size: 36px;
+}
+
+@media (max-width: 760px) {
+  .placa {
+    width: 52px;
+    height: 52px;
+    font-size: 30px;
+  }
+}
