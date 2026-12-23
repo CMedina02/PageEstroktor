@@ -8,8 +8,10 @@ import { Vigilante } from "@/ui/panel/vigilante";
 
 const ENLACES: Enlace[] = [
   ["/panel", "Resumen"],
+  ["/panel/correo", "Correo"],
   ["/panel/contactos", "Contactos"],
   ["/panel/contenido", "Contenido"],
+  ["/panel/ajustes", "Ajustes"],
 ];
 
 export default async function LayoutPrivado({ children }: { children: ReactNode }) {
@@ -22,10 +24,10 @@ export default async function LayoutPrivado({ children }: { children: ReactNode 
       <Vigilante />
       <Encabezado inicio="/panel" etiqueta="panel" enlaces={ENLACES}>
         <a href="/" target="_blank">
-          Ver la página
+          Ver sitio
         </a>
         <form action={salir}>
-          <button className="boton">Cerrar sesión</button>
+          <button className="boton">Salir</button>
         </form>
       </Encabezado>
       <main id="contenido" className={estilos.contenido}>
