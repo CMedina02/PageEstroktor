@@ -1,0 +1,55 @@
+.fondo {
+  min-height: 100svh;
+  background:
+    radial-gradient(48rem 34rem at 4% 0, rgb(136 167 193 / 0.75), transparent 68%),
+    radial-gradient(52rem 40rem at 98% 60%, rgb(90 120 150 / 0.45), transparent 66%), var(--fondo);
+}
+
+.fondo h1 {
+  font:
+    400 clamp(2rem, 4.4vw, 3.4rem) / 1.05 var(--fuente-titulares),
+    Georgia,
+    serif;
+}
+
+.acceso {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 2rem var(--margen);
+}
+
+.acceso > div {
+  display: grid;
+  gap: 1.5rem;
+  width: min(440px, 100%);
+}
+
+.formulario {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.formulario [role="alert"] {
+  font-weight: 700;
+}
+
+.formulario [role="alert"]:empty {
+  display: none;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1.2rem var(--margen);
+}
+
+.contenido {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1.5rem var(--margen) 4rem;
+}
