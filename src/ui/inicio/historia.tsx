@@ -1,4 +1,4 @@
-import type { Inicio } from "@/modules/contenido/inicio";
+import type { Textos } from "@/modules/contenido/esquema";
 import { Foto } from "../foto";
 import { Icono } from "../icono";
 import { Escena } from "./escena";
@@ -11,7 +11,7 @@ const ETAPAS = [
   ["nave", "Entrega"],
 ] as const;
 
-export function Historia({ portada, proceso }: Pick<Inicio, "portada" | "proceso">) {
+export function Historia({ portada, proceso }: Pick<Textos, "portada" | "proceso">) {
   return (
     <Escena id="inicio" className={estilos.historia} aria-labelledby="titulo-inicio">
       <div className={estilos.escenario} data-parte="escenario">

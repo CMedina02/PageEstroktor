@@ -1,9 +1,9 @@
-import type { Inicio } from "@/modules/contenido/inicio";
+import type { Textos } from "@/modules/contenido/esquema";
 import { Foto } from "../foto";
 import { Icono } from "../icono";
 import estilos from "./servicios.module.css";
 
-export function Servicios({ servicios }: Pick<Inicio, "servicios">) {
+export function Servicios({ servicios }: Pick<Textos, "servicios">) {
   return (
     <section id="servicios" aria-labelledby="titulo-servicios">
       <header className="titulo">
@@ -12,7 +12,7 @@ export function Servicios({ servicios }: Pick<Inicio, "servicios">) {
       </header>
       <ul className={estilos.catalogo}>
         {servicios.map(({ nombre, texto, icono, imagen }) => (
-          <li key={nombre} className={estilos.tarjeta}>
+          <li key={icono} className={estilos.tarjeta}>
             <div className={estilos.foto}>
               <Foto imagen={imagen} alt="" sizes="(max-width: 700px) 92vw, (max-width: 1360px) 48vw, 620px" />
             </div>

@@ -1,13 +1,14 @@
 import { pedirCotizacion } from "@/modules/contactos/acciones";
 import { TIPOS } from "@/modules/contactos/esquema";
+import { leeTexto } from "@/modules/contenido/servicio";
 import { Formulario } from "./formulario";
 import { Icono } from "./icono";
 import estilos from "./pie.module.css";
 import { BotonWhatsapp } from "./whatsapp";
 
-export function Pie() {
-  const telefono = process.env.CONTACTO_TELEFONO || "000 000 0000";
-  const correo = process.env.CONTACTO_CORREO || "contacto@example.com";
+export async function Pie() {
+  /* si la base falla, el pie se muestra sin estos datos en lugar de tirar la página */
+  const contacto = await leeTexto("contacto").catch(() => null);
 
   return (
     <footer className={estilos.pie}>
@@ -47,16 +48,20 @@ export function Pie() {
           </Formulario>
           <div className={`ficha ${estilos.datos}`}>
             <h3>O escríbenos directo</h3>
-            <p>
-              Oficina
-              <br />
-              <a href={`tel:+52${telefono.replace(/\D/g, "")}`}>{telefono}</a>
-            </p>
-            <p>
-              Correo
-              <br />
-              <a href={`mailto:${correo}`}>{correo}</a>
-            </p>
+            {contacto && (
+              <>
+                <p>
+                  Oficina
+                  <br />
+                  <a href={`tel:+52${contacto.telefono.replace(/\D/g, "")}`}>{contacto.telefono}</a>
+                </p>
+                <p>
+                  Correo
+                  <br />
+                  <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+                </p>
+              </>
+            )}
             <BotonWhatsapp className="boton sobreOscuro">WhatsApp</BotonWhatsapp>
           </div>
         </div>

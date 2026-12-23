@@ -14,3 +14,19 @@
   margin-inline: auto;
   padding: clamp(4rem, 8vw, 7rem) var(--margen);
 }
+
+/* páginas sin portada: dejan libre la barra */
+.interior {
+  padding-top: 88px;
+}
+
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.mensaje h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}

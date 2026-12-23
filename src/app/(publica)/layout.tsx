@@ -4,12 +4,15 @@ import type { Enlace } from "@/ui/menu";
 import { Pie } from "@/ui/pie";
 import { Whatsapp } from "@/ui/whatsapp";
 
+/* el contenido se edita desde el panel: se lee de la base en cada visita */
+export const dynamic = "force-dynamic";
+
 const ENLACES: Enlace[] = [
   ["/#inicio", "Inicio"],
   ["/#servicios", "Servicios"],
   ["/#obras", "Obras"],
   ["/#proceso", "Proceso"],
-  ["/blog", "Blog"],
+  ["/blog-estructuras-metalicas", "Blog"],
 ];
 
 export default function LayoutPublico({ children }: { children: ReactNode }) {
