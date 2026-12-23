@@ -31,6 +31,13 @@ export const esquemaAjustes = {
     fecha: z.iso.datetime(),
     falla: z.enum(["acceso", "conexion"]).nullable(),
   }),
+  /** Estado de la última consulta a Ads Manager. */
+  anuncios: z.object({
+    moneda: z.string().nullable(),
+    /** Última consulta que sí funcionó. */
+    fecha: z.iso.datetime().nullable(),
+    falla: z.enum(["acceso", "conexion"]).nullable(),
+  }),
 };
 
 export type Ajustes = { [A in keyof typeof esquemaAjustes]: z.infer<(typeof esquemaAjustes)[A]> };
@@ -80,4 +87,5 @@ export const INICIALES = {
   },
   whatsapp: { numero: "" },
   lectura: null,
+  anuncios: null,
 } satisfies { [A in keyof Ajustes]: Ajustes[A] | null };
