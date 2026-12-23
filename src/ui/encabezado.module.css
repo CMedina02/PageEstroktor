@@ -1,0 +1,124 @@
+/* barra de vidrio líquido */
+.barra {
+  position: fixed;
+  z-index: 20;
+  top: 14px;
+  right: var(--margen);
+  left: var(--margen);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1280px;
+  min-height: 72px;
+  margin-inline: auto;
+  padding: 0.6rem 0.7rem 0.6rem 1.6rem;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 999px;
+  background: linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.75),
+    rgb(220 230 239 / 0.6) 45%,
+    rgb(255 255 255 / 0.66)
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.8);
+  backdrop-filter: blur(18px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -10px 22px rgb(255 255 255 / 0.3),
+    0 12px 32px rgb(11 24 38 / 0.25);
+}
+
+.marca {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.marca img {
+  width: clamp(145px, 15vw, 190px);
+  height: auto;
+}
+
+.menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.menu a:not(:global(.boton)) {
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.18s;
+}
+
+.menu a[aria-current] {
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 3px 10px rgb(11 24 38 / 0.15);
+}
+
+.menu :global(.boton) {
+  margin-left: 0.6rem;
+}
+
+.abrir {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu a:not(:global(.boton)):hover {
+    background: rgb(255 255 255 / 0.7);
+  }
+}
+
+@media (max-width: 900px) {
+  .barra {
+    top: 8px;
+    padding-left: 1.1rem;
+  }
+
+  .abrir {
+    display: inline-flex;
+    min-height: 46px;
+  }
+
+  .menu {
+    position: fixed;
+    inset: 92px var(--margen) auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100svh - 104px);
+    padding: 0.8rem;
+    overflow: auto;
+    border-radius: var(--radio);
+    background: var(--claro);
+    box-shadow: 0 18px 40px rgb(11 24 38 / 0.35);
+  }
+
+  .menu:popover-open {
+    display: flex;
+  }
+
+  .menu :global(.boton) {
+    margin: 0.4rem 0 0;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .barra {
+    background: var(--claro);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
