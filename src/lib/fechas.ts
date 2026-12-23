@@ -16,5 +16,10 @@ export function hace(meses: number, desde: Date) {
   return fecha;
 }
 
+const LARGA = new Intl.DateTimeFormat("es-MX", { timeZone: ZONA, dateStyle: "long" });
+
+/** Fecha como "11 de septiembre de 2026". */
+export const fechaLarga = (fecha: Date) => LARGA.format(fecha);
+
 /** Día en México con la forma AAAA-MM-DD. */
 export const diaMexico = (fecha: Date) => fecha.toLocaleDateString("en-CA", { timeZone: ZONA });
