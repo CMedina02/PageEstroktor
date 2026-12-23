@@ -142,11 +142,12 @@ const LECTORES: Record<Seccion, (f: FormData) => unknown> = {
     }));
   },
   contacto: (f) => Object.fromEntries(f),
+  aviso: (f) => Object.fromEntries(f),
 };
 
 export async function guardarTexto(_: Resultado | null, f: FormData): Promise<Resultado> {
   await exigeUsuario();
-  const seccion = z.enum(["portada", "proceso", "servicios", "contacto"]).parse(f.get("seccion"));
+  const seccion = z.enum(["portada", "proceso", "servicios", "contacto", "aviso"]).parse(f.get("seccion"));
   return guarda<z.ZodType>(esquemaTextos[seccion], LECTORES[seccion](f), async (datos) => {
     await guardaTexto(seccion, datos);
     return GUARDADO;

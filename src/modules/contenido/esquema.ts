@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { redirecciones } from "@/lib/redirecciones";
 
 /* Los largos máximos cuidan que el texto quepa en el diseño. */
 const texto = (campo: string, largo: number) =>
@@ -51,6 +52,7 @@ export const esquemaTextos = {
     telefono: texto("el teléfono", 20).regex(/^\+?[\d\s()-]{10,}$/, "Escribe un teléfono de 10 dígitos."),
     correo: z.email("Escribe un correo válido.").max(254),
   }),
+  aviso: z.object({ cuerpo: texto("el aviso", 20_000) }),
 };
 
 export type Seccion = keyof typeof esquemaTextos;
@@ -78,12 +80,11 @@ export const esquemaArticulo = z.object({
 const RESERVADAS = new Set([
   "api",
   "aviso-de-privacidad",
-  "blog",
   "blog-estructuras-metalicas",
   "clientes",
-  "landing",
   "medios",
   "panel",
+  ...redirecciones.map(({ source }) => source.split("/")[1]),
 ]);
 
 /** Dirección a partir del título: minúsculas, sin acentos y con guiones. Null si no se puede usar. */

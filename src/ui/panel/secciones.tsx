@@ -98,4 +98,23 @@ export const SECCIONES: Record<Seccion, Definicion> = {
       );
     },
   },
+  aviso: {
+    nombre: "Aviso de privacidad",
+    detalle: "Texto legal de la página",
+    campos: async () => (
+      <div>
+        <label>
+          Texto
+          <textarea
+            name="cuerpo"
+            rows={24}
+            required
+            maxLength={20000}
+            defaultValue={(await leeTexto("aviso")).cuerpo}
+          />
+        </label>
+        <small>Cambia los datos entre corchetes. Usa ## para subtítulos y - para listas.</small>
+      </div>
+    ),
+  },
 };

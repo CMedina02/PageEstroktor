@@ -1,3 +1,4 @@
+import { AVISO } from "./aviso";
 import { ICONOS_SERVICIO, type Carga } from "./esquema";
 
 const texto = "Descripción de ejemplo.";
@@ -22,6 +23,7 @@ export const EJEMPLO: Carga = {
   },
   servicios: ICONOS_SERVICIO.map((icono, i) => ({ nombre: `Servicio ${i + 1}`, texto, icono, imagen: null })),
   contacto: { telefono: "000 000 0000", correo: "contacto@example.com" },
+  aviso: { cuerpo: AVISO },
   obras: [1, 2, 3, 4].map((n) => ({ nombre: `Obra ${n}`, tipo: "Tipo de obra", texto, ...sinFoto })),
   articulos: [1, 2, 3, 4].map((n) => ({
     slug: `articulo-de-ejemplo-${n}`,

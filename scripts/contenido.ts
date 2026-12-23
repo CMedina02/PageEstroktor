@@ -12,7 +12,7 @@ const lee = (nombre: string) => {
   return process.env.CONTENIDO_DIR && existsSync(archivo) ? JSON.parse(readFileSync(archivo, "utf8")) : null;
 };
 const inicio = lee("inicio.json");
-const contenido = inicio ? { ...inicio, articulos: lee("blog.json") ?? [] } : EJEMPLO;
+const contenido = inicio ? { aviso: EJEMPLO.aviso, ...inicio, articulos: lee("blog.json") ?? [] } : EJEMPLO;
 
 const cargado = await cargaContenido(esquemaCarga.parse(contenido));
 console.log(
