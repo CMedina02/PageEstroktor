@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ZONA } from "@/lib/fechas";
 import { clicsDelMes, listaContactos } from "@/modules/contactos/consultas";
 import { NOMBRE_CANAL, NOMBRE_ORIGEN } from "@/modules/contactos/origen";
+import { cuentaBandejas } from "@/modules/correo/servicio";
 import { exigeUsuario } from "@/modules/usuarios/sesion";
 import { Icono } from "@/ui/icono";
 import { ListaContactos } from "@/ui/panel/lista-contactos";
@@ -14,7 +15,11 @@ const plural = (n: number, uno: string, varios: string) => (n === 1 ? uno : vari
 
 export default async function Resumen() {
   await exigeUsuario();
-  const [contactos, clics] = await Promise.all([listaContactos("mes"), clicsDelMes()]);
+  const [contactos, clics, { revisar }] = await Promise.all([
+    listaContactos("mes"),
+    clicsDelMes(),
+    cuentaBandejas(),
+  ]);
   const whatsapp = contactos.filter((c) => c.canal === NOMBRE_CANAL.whatsapp);
   const correos = contactos.filter((c) => c.canal === NOMBRE_CANAL.correo).length;
   const anuncios = contactos.filter((c) => c.origen === NOMBRE_ORIGEN.chatgpt_ads).length;
@@ -47,7 +52,12 @@ export default async function Resumen() {
           <Icono nombre="correo" placa />
           <h2>Correo</h2>
           <p className={estilos.numero}>{correos}</p>
-          <p>{plural(correos, "correo", "correos")} de cotización</p>
+          <p>{plural(correos, "persona pidió", "personas pidieron")} cotización</p>
+          <p>
+            <Link href="/panel/correo?bandeja=revisar">
+              {revisar} {plural(revisar, "correo", "correos")} por revisar
+            </Link>
+          </p>
         </article>
         <article className="ficha">
           <Icono nombre="anuncio" placa />

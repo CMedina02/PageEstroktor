@@ -21,5 +21,14 @@ const LARGA = new Intl.DateTimeFormat("es-MX", { timeZone: ZONA, dateStyle: "lon
 /** Fecha como "11 de septiembre de 2026". */
 export const fechaLarga = (fecha: Date) => LARGA.format(fecha);
 
+const CON_HORA = new Intl.DateTimeFormat("es-MX", {
+  timeZone: ZONA,
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+/** Fecha y hora cortas en México. */
+export const fechaHora = (fecha: Date) => CON_HORA.format(fecha);
+
 /** Día en México con la forma AAAA-MM-DD. */
 export const diaMexico = (fecha: Date) => fecha.toLocaleDateString("en-CA", { timeZone: ZONA });
