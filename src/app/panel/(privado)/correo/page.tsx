@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { fechaHora } from "@/lib/fechas";
 import { leeAjuste } from "@/modules/ajustes/servicio";
+import { revisarBuzon } from "@/modules/correo/acciones";
 import { BANDEJAS, FALLAS, NOMBRE_BANDEJA, type Bandeja } from "@/modules/correo/bandejas";
 import { hayBuzon } from "@/modules/correo/buzon";
 import { cuentaBandejas, listaCorreos, POR_PAGINA } from "@/modules/correo/servicio";
 import { exigeUsuario } from "@/modules/usuarios/sesion";
 import { ListaCorreos } from "@/ui/panel/lista-correos";
 import estilos from "@/ui/panel/panel.module.css";
-import { RevisarBuzon } from "@/ui/panel/revisar-buzon";
+import { Revisar } from "@/ui/panel/revisar";
 
 export const metadata: Metadata = { title: "Correo" };
 
@@ -32,7 +33,7 @@ export default async function Correo({ searchParams }: PageProps<"/panel/correo"
     <>
       <header className={estilos.cabecera}>
         <h1>Correo</h1>
-        <RevisarBuzon estado={estado} />
+        <Revisar accion={revisarBuzon} estado={estado} texto="Revisar ahora" />
       </header>
       <nav className={estilos.pestanas} aria-label="Bandeja">
         {BANDEJAS.map((b) => (
