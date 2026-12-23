@@ -1,0 +1,9 @@
+.foto {
+  object-fit: cover;
+}
+
+.vacia {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, var(--nube), var(--pizarra));
+}
