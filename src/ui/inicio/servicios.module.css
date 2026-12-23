@@ -1,0 +1,88 @@
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px -22px rgb(11 24 38 / 0.5);
+}
+
+.foto {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.foto img {
+  transition: transform 0.5s var(--salida);
+}
+
+.tarjeta:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.tarjeta:nth-child(-n + 2) .foto {
+  height: 300px;
+}
+
+.texto {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 2.5rem 1.4rem 1rem;
+}
+
+/* el ícono queda a caballo entre la foto y el texto */
+.texto > span:first-child {
+  position: absolute;
+  top: -28px;
+  left: 1.4rem;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #fff;
+  font-size: 30px;
+}
+
+.texto a {
+  margin-top: auto;
+  padding: 0.7rem 0;
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta:hover .foto img {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 1023px) {
+  .tarjeta {
+    grid-column: span 3;
+  }
+
+  .tarjeta:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .tarjeta,
+  .tarjeta:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+
+  .foto,
+  .tarjeta:nth-child(-n + 2) .foto {
+    height: 210px;
+  }
+}
