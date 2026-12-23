@@ -13,7 +13,7 @@ npm run db:up
 npm run db:tablas      # crea o actualiza las tablas
 npm run contenido      # carga el contenido inicial (de ejemplo si no hay carpeta)
 npm run usuario        # crea una cuenta del panel (/panel) o cambia su contraseña
-npm run ejemplo        # opcional: contactos y correos inventados; se quitan con `npm run ejemplo -- borrar`
+npm run ejemplo        # opcional: contactos, correos y anuncios inventados; se quitan con `npm run ejemplo -- borrar`
 npm run dev            # http://127.0.0.1:3000
 ```
 

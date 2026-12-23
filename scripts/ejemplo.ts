@@ -1,9 +1,13 @@
-/* Llena la base local con contactos y correos inventados: npm run ejemplo. Para quitarlos: npm run ejemplo -- borrar */
+/* Llena la base local con contactos, correos y anuncios inventados: npm run ejemplo. Para quitarlos: npm run ejemplo -- borrar */
 import { existsSync } from "node:fs";
-import { like, sql } from "drizzle-orm";
+import { eq, like, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { diaMexico } from "@/lib/fechas";
+import { diaMexico, inicioDeMes } from "@/lib/fechas";
 import { INICIALES } from "@/modules/ajustes/esquema";
+import { guardaAjuste } from "@/modules/ajustes/servicio";
+import { ajustes } from "@/modules/ajustes/tablas";
+import { guardaCifras } from "@/modules/anuncios/servicio";
+import { campanas } from "@/modules/anuncios/tablas";
 import { clicsWhatsapp, contactos } from "@/modules/contactos/tablas";
 import { guardaCorreo } from "@/modules/correo/servicio";
 import { correos } from "@/modules/correo/tablas";
@@ -38,14 +42,19 @@ await db().delete(contactos).where(like(contactos.nombre, "Cliente de ejemplo %"
 await db()
   .delete(clicsWhatsapp)
   .where(sql`${clicsWhatsapp.pagina} = ${PAGINA}`);
+await db().delete(campanas).where(like(campanas.id, "ejemplo-%"));
+await db().delete(ajustes).where(eq(ajustes.clave, "anuncios"));
 if (process.argv[2] !== "borrar") {
   await db()
     .insert(contactos)
     .values([
       contacto("A", 0, "whatsapp", "google", { procedencia: "www.google.com" }),
-      contacto("B", 1, "whatsapp", "chatgpt_ads", { campana: "naves-industriales" }),
+      contacto("B", 1, "whatsapp", "chatgpt_ads", { campana: "ejemplo-naves" }),
       contacto("C", 2, "formulario", "directo", { tipo: "Puente", ciudad: "Ciudad de ejemplo" }),
-      contacto("E", 6, "formulario", "chatgpt_ads", { tipo: "Arcotecho o cubierta", campana: "arcotechos" }),
+      contacto("E", 6, "formulario", "chatgpt_ads", {
+        tipo: "Arcotecho o cubierta",
+        campana: "ejemplo-techos",
+      }),
       contacto("F", 9, "formulario", "otro", { tipo: "Otro", procedencia: "www.facebook.com" }),
       contacto("G", 40, "whatsapp", "google", {}),
       contacto("H", 45, "formulario", "google", { tipo: "Parapeto", detalles: "Parapeto para una calzada." }),
@@ -53,6 +62,32 @@ if (process.argv[2] !== "borrar") {
   await db()
     .insert(clicsWhatsapp)
     .values({ dia: diaMexico(new Date()), pagina: PAGINA, origen: "directo", total: 6 });
+  const inicio = inicioDeMes(new Date(), -1);
+  const dias = Math.floor((Date.now() - inicio.getTime()) / (24 * 60 * 60_000)) + 1;
+  await guardaCifras(
+    diaMexico(inicio),
+    Array.from({ length: dias }, (_, i) =>
+      diaMexico(new Date(inicio.getTime() + i * 24 * 60 * 60_000)),
+    ).flatMap((dia, i) => [
+      {
+        dia,
+        campanaId: "ejemplo-naves",
+        nombre: "Naves industriales (ejemplo)",
+        impresiones: 180 + ((i * 37) % 90),
+        clics: 2 + (i % 4),
+        gasto: 42.5 + (i % 5) * 6,
+      },
+      {
+        dia,
+        campanaId: "ejemplo-techos",
+        nombre: "Arcotechos y cubiertas (ejemplo)",
+        impresiones: 90 + ((i * 23) % 60),
+        clics: 1 + (i % 3),
+        gasto: 21 + (i % 4) * 5,
+      },
+    ]),
+  );
+  await guardaAjuste("anuncios", { moneda: "MXN", fecha: new Date().toISOString(), falla: null });
   /* pasan por el clasificador, igual que los reales */
   const ejemplos = [
     [
