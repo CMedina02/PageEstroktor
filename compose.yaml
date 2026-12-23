@@ -15,5 +15,21 @@ services:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
       retries: 20
+  # base desechable de las pruebas (npm run e2e): vive en memoria y se borra sola
+  pruebas:
+    image: mariadb:11.4
+    profiles: ["pruebas"]
+    ports:
+      - "127.0.0.1:3308:3306"
+    environment:
+      MARIADB_DATABASE: pruebas
+      MARIADB_USER: pruebas
+      MARIADB_PASSWORD: pruebas
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    tmpfs: /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      retries: 30
 volumes:
   datos:

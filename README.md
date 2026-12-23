@@ -19,4 +19,6 @@ npm run dev            # http://127.0.0.1:3000
 
 Antes de cada commit: `npm run check`.
 
+Pruebas en el navegador, con una base desechable y datos inventados: `npm run build && npm run e2e` (usa Microsoft Edge).
+
 Este repositorio solo contiene código y datos de ejemplo. No subir contraseñas, datos de personas ni contenido real.
