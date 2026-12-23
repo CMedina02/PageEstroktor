@@ -5,8 +5,8 @@ import {
   int,
   mysqlEnum,
   mysqlTable,
-  primaryKey,
   text,
+  uniqueIndex,
   varchar,
 } from "drizzle-orm/mysql-core";
 import { CANALES, ORIGENES } from "./origen";
@@ -36,11 +36,12 @@ export const contactos = mysqlTable(
 export const clicsWhatsapp = mysqlTable(
   "clics_whatsapp",
   {
+    id: int().autoincrement().primaryKey(),
     /** Día en hora del centro de México. */
     dia: date({ mode: "string" }).notNull(),
     pagina: varchar({ length: 120 }).notNull(),
     origen: mysqlEnum(ORIGENES).notNull(),
     total: int().notNull(),
   },
-  (t) => [primaryKey({ columns: [t.dia, t.pagina, t.origen] })],
+  (t) => [uniqueIndex("clics_dia_pagina_origen").on(t.dia, t.pagina, t.origen)],
 );
