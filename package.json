@@ -14,11 +14,15 @@
     "format": "prettier --write .",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
-    "check": "npm run typecheck && npm run lint && prettier --check . && npm run build"
+    "db:tablas": "drizzle-kit push",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && prettier --check . && npm test && npm run build"
   },
   "dependencies": {
     "@material-symbols/svg-300": "^0.51.0",
     "@mdi/svg": "^7.4.47",
+    "drizzle-orm": "^0.45.4",
+    "mysql2": "^3.27.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -28,9 +32,11 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "prettier": "^3.10.3",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
   }
 }

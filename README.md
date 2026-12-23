@@ -10,6 +10,7 @@ Requiere Node.js 22 o superior y Docker.
 cp .env.example .env   # y escribe una contraseña en DB_PASSWORD
 npm ci
 npm run db:up
+npm run db:tablas      # crea o actualiza las tablas
 npm run dev            # http://127.0.0.1:3000
 ```
 
