@@ -5,6 +5,7 @@ if (existsSync(".env")) process.loadEnvFile(".env");
 
 export default defineConfig({
   dialect: "mysql",
+  out: "./migraciones",
   schema: "./src/modules/*/tablas.ts",
   dbCredentials: {
     host: process.env.DB_HOST!,
