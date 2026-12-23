@@ -1,0 +1,16 @@
+.portada {
+  display: grid;
+  align-content: center;
+  gap: 1.1rem;
+  min-height: 80svh;
+  padding: 110px var(--margen) 4rem;
+  text-align: center;
+}
+
+.portada h1 {
+  font:
+    400 clamp(2.7rem, 7.2vw, 6.2rem) / 0.98 var(--fuente-titulares),
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
