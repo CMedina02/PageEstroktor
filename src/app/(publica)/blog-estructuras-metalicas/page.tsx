@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { metadatos } from "@/lib/sitio";
 import { articulosPublicados } from "@/modules/contenido/servicio";
 import estilos from "@/ui/blog/blog.module.css";
 import { Nota } from "@/ui/blog/nota";
 import { Icono } from "@/ui/icono";
 import pagina from "../page.module.css";
 
-export const metadata: Metadata = {
-  title: "Blog de estructuras metálicas",
-  description:
+export const metadata = metadatos({
+  titulo: "Blog de estructuras metálicas",
+  descripcion:
     "Notas para decidir mejor antes de construir: normas, ingeniería, proveedores y proyectos de estructuras metálicas.",
-};
+  ruta: "/blog-estructuras-metalicas",
+});
 
 export default async function Blog() {
   const articulos = await articulosPublicados();
