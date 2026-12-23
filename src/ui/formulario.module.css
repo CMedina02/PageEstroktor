@@ -1,0 +1,16 @@
+.aviso {
+  font-weight: 700;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+/* campo que solo llenan los robots */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+}

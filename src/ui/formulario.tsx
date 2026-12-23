@@ -1,21 +1,55 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, type ReactNode } from "react";
+import type { Resultado } from "@/modules/contactos/acciones";
+import { visita } from "@/modules/contactos/visita";
+import estilos from "./formulario.module.css";
 
-/** Contenedor de los formularios. Por ahora valida pero no envía: el guardado llega con los contactos. */
-export function Formulario({ className, children }: { className?: string; children: ReactNode }) {
-  const [aviso, setAviso] = useState("");
+type Props = {
+  accion: (previo: Resultado | null, formulario: FormData) => Promise<Resultado>;
+  className?: string;
+  children: ReactNode;
+};
+
+/** Formulario de contacto: envía, avisa el resultado y conserva lo escrito si algo falla. */
+export function Formulario({ accion, className, children }: Props) {
+  const [resultado, enviar, enviando] = useActionState(accion, null);
+  const ref = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (!resultado) return;
+    if (resultado.ok) ref.current?.reset();
+    if (resultado.destino) location.assign(resultado.destino);
+    if (resultado.campo) {
+      ref.current?.querySelector<HTMLElement>(`[name="${resultado.campo}"]`)?.focus();
+    }
+  }, [resultado]);
+
   return (
     <form
-      method="post"
+      ref={ref}
+      action={enviar}
       className={className}
+      aria-busy={enviando}
       onSubmit={(e) => {
         e.preventDefault();
-        setAviso("Los datos son correctos. El envío aún no está activo.");
+        if (enviando) return;
+        const datos = new FormData(e.currentTarget);
+        datos.set("visita", JSON.stringify(visita));
+        startTransition(() => enviar(datos));
       }}
     >
       {children}
-      <p role="status">{aviso}</p>
+      <input
+        name="referencia_interna"
+        className={estilos.trampa}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+      />
+      <p role="status" className={estilos.aviso}>
+        {enviando ? "Enviando…" : resultado?.mensaje}
+      </p>
     </form>
   );
 }

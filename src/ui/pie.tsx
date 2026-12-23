@@ -1,9 +1,9 @@
+import { pedirCotizacion } from "@/modules/contactos/acciones";
+import { TIPOS } from "@/modules/contactos/esquema";
 import { Formulario } from "./formulario";
 import { Icono } from "./icono";
 import estilos from "./pie.module.css";
 import { BotonWhatsapp } from "./whatsapp";
-
-const TIPOS = ["Nave industrial", "Arcotecho o cubierta", "Puente", "Parapeto", "Ingeniería", "Otro"];
 
 export function Pie() {
   const telefono = process.env.CONTACTO_TELEFONO || "000 000 0000";
@@ -17,7 +17,7 @@ export function Pie() {
           <h2 id="titulo-cotizar">Cuéntanos tu proyecto</h2>
         </header>
         <div className={estilos.contacto}>
-          <Formulario className={`ficha ${estilos.formulario}`}>
+          <Formulario accion={pedirCotizacion} className={`ficha ${estilos.formulario}`}>
             <label>
               Nombre
               <input name="nombre" autoComplete="name" required maxLength={120} />
@@ -42,6 +42,7 @@ export function Pie() {
               Detalles (opcional)
               <textarea name="detalles" rows={3} maxLength={2000} />
             </label>
+            <p>Usaremos tus datos solo para atender tu solicitud.</p>
             <button className="boton oscuro">Pedir cotización</button>
           </Formulario>
           <div className={`ficha ${estilos.datos}`}>

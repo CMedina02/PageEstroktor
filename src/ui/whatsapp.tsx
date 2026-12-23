@@ -1,6 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { contarClicWhatsapp, continuarWhatsapp } from "@/modules/contactos/acciones";
+import { visita } from "@/modules/contactos/visita";
 import { Formulario } from "./formulario";
 import { Icono } from "./icono";
 import estilos from "./whatsapp.module.css";
@@ -8,9 +10,14 @@ import estilos from "./whatsapp.module.css";
 const ID = "whatsapp";
 const ventana = () => document.getElementById(ID) as HTMLDialogElement;
 
+function abre() {
+  ventana().showModal();
+  void contarClicWhatsapp(location.pathname, visita).catch(() => {}); // si no se cuenta, la persona no se entera
+}
+
 export function BotonWhatsapp({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <button type="button" className={className} aria-haspopup="dialog" onClick={() => ventana().showModal()}>
+    <button type="button" className={className} aria-haspopup="dialog" onClick={abre}>
       {children}
     </button>
   );
@@ -26,7 +33,7 @@ export function Whatsapp() {
       </BotonWhatsapp>
       <dialog id={ID} className={estilos.ventana} aria-labelledby="titulo-whatsapp">
         <h2 id="titulo-whatsapp">Escríbenos por WhatsApp</h2>
-        <Formulario className={estilos.formulario}>
+        <Formulario accion={continuarWhatsapp} className={estilos.formulario}>
           <label>
             Nombre
             <input name="nombre" autoComplete="name" required maxLength={120} />
@@ -35,6 +42,7 @@ export function Whatsapp() {
             Tu número de WhatsApp
             <input name="telefono" type="tel" autoComplete="tel" required minLength={10} maxLength={20} />
           </label>
+          <p>Usaremos tus datos solo para atender tu solicitud.</p>
           <div className={estilos.acciones}>
             <button className="boton oscuro">Continuar a WhatsApp</button>
             <button type="button" className="boton" onClick={() => ventana().close()}>
