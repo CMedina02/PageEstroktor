@@ -1,0 +1,73 @@
+.flotante {
+  position: fixed;
+  z-index: 15;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #128c7e;
+  box-shadow: 0 8px 22px rgb(11 24 38 / 0.35);
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+  transition: transform 0.16s var(--salida);
+}
+
+.flotante:active {
+  transform: scale(0.95);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ventana {
+  width: min(440px, 100% - 2rem);
+  max-height: calc(100svh - 2rem);
+  padding: 2rem 1.5rem;
+  border: 1px solid #fff;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--medianoche);
+  transition:
+    opacity 0.2s,
+    transform 0.2s var(--salida);
+}
+
+.ventana::backdrop {
+  background: rgb(11 24 38 / 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.ventana h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+@starting-style {
+  .ventana[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
