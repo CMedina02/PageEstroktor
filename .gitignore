@@ -16,6 +16,8 @@ next-env.d.ts
 
 # datos, respaldos y contenido real: nunca al repositorio público
 *.sql
+# única excepción: crean tablas vacías, sin datos
+!/migraciones/*.sql
 *.sql.gz
 *.zip
 *.tar
