@@ -12,3 +12,8 @@ export function permite(clave: string, maximo: number, periodo: number, ahora = 
   usos.set(clave, recientes);
   return true;
 }
+
+/** Borra los usos de `clave`, por ejemplo tras un acceso correcto. */
+export function olvida(clave: string) {
+  usos.delete(clave);
+}

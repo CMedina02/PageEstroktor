@@ -1,7 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
 import type { z } from "zod";
+import { ipVisitante } from "@/lib/ip";
 import { permite } from "@/lib/limite";
 import { esquemaCotizacion, esquemaPagina, esquemaVisita, esquemaWhatsapp } from "./esquema";
 import { cuentaClicWhatsapp, guardaContacto } from "./servicio";
@@ -23,7 +23,7 @@ const FALLA: Resultado = {
 
 /* La IP solo se usa en memoria para el límite; nunca se guarda. */
 async function hayCupo(accion: string, porPersona: number, total: number) {
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "desconocida";
+  const ip = await ipVisitante();
   return permite(`${accion}:${ip}`, porPersona, DIEZ_MINUTOS) && permite(accion, total, DIEZ_MINUTOS);
 }
 
