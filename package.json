@@ -17,6 +17,7 @@
     "db:tablas": "drizzle-kit migrate",
     "db:cambio": "drizzle-kit generate",
     "usuario": "tsx scripts/usuario.ts",
+    "ejemplo": "tsx scripts/ejemplo.ts",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && prettier --check . && npm test && npm run build"
   },
