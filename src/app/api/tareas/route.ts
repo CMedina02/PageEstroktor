@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { registraError } from "@/lib/resultado";
+import { actualizaAnuncios } from "@/modules/anuncios/servicio";
 import { borraVencidos, CONSERVACION } from "@/modules/contactos/consultas";
 import { limpiaFotos } from "@/modules/contenido/fotos";
 import { borraCorreosVencidos, revisaBuzon } from "@/modules/correo/servicio";
@@ -9,6 +10,7 @@ const huella = (texto: string) => createHash("sha256").update(texto).digest();
 /* cada tarea corre aunque otra falle */
 const TAREAS = {
   correosNuevos: revisaBuzon,
+  cifrasDeAnuncios: actualizaAnuncios,
   contactosBorrados: () => borraVencidos(),
   correosBorrados: () => borraCorreosVencidos(CONSERVACION),
   fotosBorradas: () => limpiaFotos(),
