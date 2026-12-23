@@ -11,6 +11,7 @@ cp .env.example .env   # y escribe una contraseña en DB_PASSWORD y una clave en
 npm ci
 npm run db:up
 npm run db:tablas      # crea o actualiza las tablas
+npm run contenido      # carga el contenido inicial (de ejemplo si no hay carpeta)
 npm run usuario        # crea una cuenta del panel (/panel) o cambia su contraseña
 npm run ejemplo        # opcional: contactos inventados; se quitan con `npm run ejemplo -- borrar`
 npm run dev            # http://127.0.0.1:3000
