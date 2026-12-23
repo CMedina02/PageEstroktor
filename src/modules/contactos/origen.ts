@@ -30,7 +30,7 @@ const PAGADO = /^(cpc|ppc|paid|ads?|paid[-_ ]?\w+)$/i;
 
 /**
  * Clasifica de dónde llegó la visita. ChatGPT solo cuenta como anuncio si el enlace trae
- * utm_source=chatgpt y utm_medium=cpc; sus enlaces gratuitos quedan como "otro".
+ * utm_source=openai&utm_medium=paid&utm_campaign={campaign_id} (Ads Manager pone el identificador); sus enlaces gratuitos quedan como "otro".
  */
 export function clasificaOrigen(visita: Visita | null): Origen {
   if (!visita) return "sin_dato";

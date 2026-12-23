@@ -1,6 +1,7 @@
 import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { diaMexico, hace, inicioDeMes, ZONA } from "@/lib/fechas";
+import { campanas } from "@/modules/anuncios/tablas";
 import { NOMBRE_CANAL, NOMBRE_ORIGEN } from "./origen";
 import { clicsWhatsapp, contactos } from "./tablas";
 
@@ -21,10 +22,13 @@ const FECHA = new Intl.DateTimeFormat("es-MX", {
 });
 const HORA = new Intl.DateTimeFormat("es-MX", { timeZone: ZONA, dateStyle: "long", timeStyle: "short" });
 
-function presenta(c: typeof contactos.$inferSelect) {
+function presenta(c: typeof contactos.$inferSelect, campana: string | null) {
   const { creadoEn, ...datos } = c;
   return {
     ...datos,
+    /** Identificador que llegó en el enlace; `campana` es su nombre si se conoce. */
+    campanaId: c.campana,
+    campana: campana ?? c.campana,
     canal: NOMBRE_CANAL[c.canal],
     origen: NOMBRE_ORIGEN[c.origen],
     resumen: c.detalles || [c.tipo, c.ciudad].filter(Boolean).join(", ") || "Sin mensaje",
@@ -45,11 +49,12 @@ export async function listaContactos(periodo: Periodo, ahora = new Date()): Prom
   }[periodo];
   const hasta = periodo === "anterior" ? inicioDeMes(ahora) : undefined;
   const filas = await db()
-    .select()
+    .select({ contacto: contactos, campana: campanas.nombre })
     .from(contactos)
+    .leftJoin(campanas, eq(campanas.id, contactos.campana))
     .where(and(gte(contactos.creadoEn, desde), hasta && lt(contactos.creadoEn, hasta)))
     .orderBy(desc(contactos.creadoEn), desc(contactos.id));
-  return filas.map(presenta);
+  return filas.map((f) => presenta(f.contacto, f.campana));
 }
 
 /** Veces que se abrió la ventana de WhatsApp en el mes. */
