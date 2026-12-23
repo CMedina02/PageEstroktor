@@ -3,17 +3,9 @@
 import type { z } from "zod";
 import { ipVisitante } from "@/lib/ip";
 import { permite } from "@/lib/limite";
+import { registraError, type Resultado } from "@/lib/resultado";
 import { esquemaCotizacion, esquemaPagina, esquemaVisita, esquemaWhatsapp } from "./esquema";
 import { cuentaClicWhatsapp, guardaContacto } from "./servicio";
-
-export type Resultado = {
-  ok: boolean;
-  mensaje: string;
-  /** Campo que hay que corregir. */
-  campo?: string;
-  /** Dirección a la que continúa la persona. */
-  destino?: string;
-};
 
 const DIEZ_MINUTOS = 10 * 60_000;
 const FALLA: Resultado = {
@@ -33,12 +25,6 @@ function leeVisita(formulario: FormData) {
   } catch {
     return null;
   }
-}
-
-/* El error de la consulta incluye los datos de la persona: solo se registra su código. */
-function registraError(accion: string, error: unknown) {
-  const causa = (error as { cause?: { code?: string } })?.cause;
-  console.error(`[contactos] ${accion} falló: ${causa?.code ?? (error as Error)?.name ?? "desconocido"}`);
 }
 
 async function recibe<E extends z.ZodType>(
@@ -65,7 +51,7 @@ async function recibe<E extends z.ZodType>(
     await guarda(lectura.data, leeVisita(formulario));
     return exito;
   } catch (error) {
-    registraError("guardar", error);
+    registraError("contactos: guardar", error);
     return FALLA;
   }
 }
@@ -100,6 +86,6 @@ export async function contarClicWhatsapp(pagina: unknown, visita: unknown) {
   try {
     await cuentaClicWhatsapp(esquemaPagina.parse(pagina), esquemaVisita.parse(visita));
   } catch (error) {
-    registraError("contar clic", error);
+    registraError("contactos: contar clic", error);
   }
 }

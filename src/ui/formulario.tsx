@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useEffect, useRef, type ReactNode } from "react";
-import type { Resultado } from "@/modules/contactos/acciones";
+import type { Resultado } from "@/lib/resultado";
 import { visita } from "@/modules/contactos/visita";
 import estilos from "./formulario.module.css";
 
