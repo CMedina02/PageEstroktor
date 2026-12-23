@@ -9,6 +9,7 @@ import { Vigilante } from "@/ui/panel/vigilante";
 const ENLACES: Enlace[] = [
   ["/panel", "Resumen"],
   ["/panel/contactos", "Contactos"],
+  ["/panel/contenido", "Contenido"],
 ];
 
 export default async function LayoutPrivado({ children }: { children: ReactNode }) {

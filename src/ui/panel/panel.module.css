@@ -218,7 +218,8 @@
   border: 0;
 }
 
-.filas > li > div {
+.filas > li > div:not(:last-child),
+.filas > li > div:only-of-type {
   flex: 1 1 240px;
   min-width: 0;
 }
