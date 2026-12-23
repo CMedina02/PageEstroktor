@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { contarClicWhatsapp, continuarWhatsapp } from "@/modules/contactos/acciones";
 import { visita } from "@/modules/contactos/visita";
+import { AvisoCorto } from "./aviso-corto";
 import { Formulario } from "./formulario";
 import { Icono } from "./icono";
 import estilos from "./whatsapp.module.css";
@@ -42,7 +43,7 @@ export function Whatsapp() {
             Tu número de WhatsApp
             <input name="telefono" type="tel" autoComplete="tel" required minLength={10} maxLength={20} />
           </label>
-          <p>Usaremos tus datos solo para atender tu solicitud.</p>
+          <AvisoCorto />
           <div className={estilos.acciones}>
             <button className="boton oscuro">Continuar a WhatsApp</button>
             <button type="button" className="boton" onClick={() => ventana().close()}>

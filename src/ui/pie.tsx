@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { pedirCotizacion } from "@/modules/contactos/acciones";
 import { TIPOS } from "@/modules/contactos/esquema";
 import { leeTexto } from "@/modules/contenido/servicio";
+import { AvisoCorto } from "./aviso-corto";
 import { Formulario } from "./formulario";
 import { Icono } from "./icono";
 import estilos from "./pie.module.css";
@@ -43,7 +45,7 @@ export async function Pie() {
               Detalles (opcional)
               <textarea name="detalles" rows={3} maxLength={2000} />
             </label>
-            <p>Usaremos tus datos solo para atender tu solicitud.</p>
+            <AvisoCorto />
             <button className="boton oscuro">Pedir cotización</button>
           </Formulario>
           <div className={`ficha ${estilos.datos}`}>
@@ -66,7 +68,9 @@ export async function Pie() {
           </div>
         </div>
       </section>
-      <p className={estilos.legal}>© {new Date().getFullYear()} Estroktor</p>
+      <p className={estilos.legal}>
+        © {new Date().getFullYear()} Estroktor. <Link href="/aviso-de-privacidad">Aviso de privacidad</Link>
+      </p>
     </footer>
   );
 }
