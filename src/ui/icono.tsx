@@ -1,3 +1,4 @@
+import anuncio from "@material-symbols/svg-300/outlined/ads_click.svg";
 import camino from "@material-symbols/svg-300/outlined/add_road.svg";
 import plano from "@material-symbols/svg-300/outlined/architecture.svg";
 import montaje from "@material-symbols/svg-300/outlined/construction.svg";
@@ -11,7 +12,7 @@ import whatsapp from "@mdi/svg/svg/whatsapp.svg";
 import estilos from "./icono.module.css";
 
 /* Material Symbols y Material Design Icons; se pintan con el color del texto */
-const ICONOS = { camino, cerca, correo, edificio, fabrica, montaje, nave, plano, techo, whatsapp };
+const ICONOS = { anuncio, camino, cerca, correo, edificio, fabrica, montaje, nave, plano, techo, whatsapp };
 
 export type NombreIcono = keyof typeof ICONOS;
 
