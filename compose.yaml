@@ -1,0 +1,19 @@
+name: estroktor-app
+services:
+  db:
+    image: mariadb:11.4
+    ports:
+      - "127.0.0.1:3307:3306" # solo accesible desde esta computadora
+    environment:
+      MARIADB_DATABASE: estroktor
+      MARIADB_USER: estroktor
+      MARIADB_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD en .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+volumes:
+  datos:
