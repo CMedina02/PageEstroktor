@@ -1,17 +1,18 @@
 .pie {
-  --placa-fondo: var(--claro);
-  --placa-color: var(--medianoche);
-
-  background:
-    radial-gradient(40rem 28rem at 100% 0, rgb(90 120 150 / 0.55), transparent 70%),
-    radial-gradient(36rem 26rem at 0 100%, rgb(51 75 100 / 0.9), transparent 70%), var(--medianoche);
+  overflow: hidden;
+  background: var(--medianoche);
   color: var(--claro);
 }
 
-.pie > section {
+.pie > section,
+.final {
   max-width: 1360px;
   margin-inline: auto;
-  padding: clamp(3.5rem, 7vw, 6rem) var(--margen) 2.5rem;
+  padding-inline: var(--margen);
+}
+
+.pie > section {
+  padding-top: clamp(3rem, 5vw, 4.5rem);
 }
 
 .pie :focus-visible {
@@ -19,55 +20,36 @@
   box-shadow: 0 0 0 6px var(--medianoche);
 }
 
-.contacto {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.25rem;
+.pie h2 {
+  position: relative;
+  z-index: 1;
 }
 
-.formulario {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-  background: var(--claro);
-  color: var(--medianoche);
-}
-
-.formulario :focus-visible {
-  outline-color: var(--medianoche);
-  box-shadow: 0 0 0 6px #fff;
-}
-
-.formulario > :nth-child(n + 5) {
-  grid-column: 1 / -1;
-}
-
-.datos {
+.directo {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  border-color: rgb(255 255 255 / 0.25);
-  background: rgb(255 255 255 / 0.08);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.25rem;
+  margin-top: 2rem;
 }
 
-.datos a {
+.directo h3 {
+  margin-right: auto;
+}
+
+.directo a {
   overflow-wrap: anywhere;
 }
 
-.legal {
-  padding: 1.5rem var(--margen) 6.5rem;
-  text-align: center;
+.final {
+  margin-top: 2rem;
+  /* deja libre el botón flotante de WhatsApp */
+  padding-bottom: 2.5rem;
 }
 
-@media (max-width: 1023px) {
-  .contacto {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .formulario {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 760px) {
+  .directo {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
