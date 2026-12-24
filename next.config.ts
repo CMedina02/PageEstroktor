@@ -4,6 +4,8 @@ import { redirecciones } from "./src/lib/redirecciones";
 const config: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["imapflow"],
+  /* en servicios sin disco propio las imágenes viajan con el programa; si la carpeta no está, no se agrega nada */
+  outputFileTracingIncludes: { "/**": ["./contenido-local/**/*"] },
   async redirects() {
     return [
       {
