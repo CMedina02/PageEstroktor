@@ -16,6 +16,8 @@ export function db() {
       database: process.env.DB_NAME,
       user: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
+      /* las bases en la nube solo aceptan conexiones cifradas */
+      ssl: process.env.DB_TLS ? { minVersion: "TLSv1.2" } : undefined,
       connectionLimit: 5,
       connectTimeout: 5000,
       timezone: "Z",
