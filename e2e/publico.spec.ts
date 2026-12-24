@@ -76,3 +76,52 @@ test("el menú del celular se usa con teclado", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(boton).toBeFocused();
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`el puente del pie se arma con el teclado (movimiento: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const pie = page.locator("#cotizar");
+    const etapa = pie.locator("[aria-live]").first();
+    await pie.locator('[name="nombre"]').focus();
+    await page.keyboard.type("Ana");
+    await expect(etapa).toContainText("Columnas.");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("55");
+    await expect(etapa).toContainText("Accesos.");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("Mérida");
+    await expect(etapa).toContainText("Armadura.");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("Un puente");
+    await expect(etapa).toContainText("Protección.");
+    const lienzo = pie.locator("canvas");
+    await expect(lienzo).toHaveAttribute("data-lista");
+    if (reducedMotion === "reduce") {
+      await page.waitForTimeout(1000);
+      const antes = await lienzo.screenshot();
+      await page.waitForTimeout(500);
+      expect(antes.equals(await lienzo.screenshot())).toBe(true);
+    }
+    /* borrar un dato quita su etapa */
+    for (const campo of ["nombre", "telefono", "ciudad", "detalles"])
+      await pie.locator(`[name="${campo}"]`).fill("");
+    await expect(etapa).toContainText("Cada dato");
+  });
+}
+
+test("sin gráficos en tres dimensiones se ve la imagen del puente y el formulario responde", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto("/aviso-de-privacidad");
+  const lienzo = page.locator("#cotizar canvas");
+  await lienzo.scrollIntoViewIfNeeded();
+  await expect(lienzo).toHaveAttribute("data-falla");
+  await expect(lienzo).toHaveCSS("background-image", /puente\.webp/);
+  await page.locator('#cotizar [name="nombre"]').fill("Ana");
+  await expect(page.locator("#cotizar [aria-live]").first()).toContainText("Columnas.");
+});
