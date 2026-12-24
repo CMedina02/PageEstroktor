@@ -13,7 +13,8 @@ import { guardaCorreo } from "@/modules/correo/servicio";
 import { correos } from "@/modules/correo/tablas";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
-if (!["127.0.0.1", "localhost"].includes(process.env.DB_HOST ?? "")) {
+/* en una base remota hay que pedirlo a propósito: solo para demostraciones */
+if (!["127.0.0.1", "localhost"].includes(process.env.DB_HOST ?? "") && process.env.DEMOSTRACION !== "si") {
   console.error("Solo se permite en la base local.");
   process.exit(1);
 }
